@@ -1,20 +1,24 @@
-import Avatar from "@mui/joy/Avatar";
-import Box from "@mui/joy/Box";
-import Card from "@mui/joy/Card";
-import CardContent from "@mui/joy/CardContent";
-import IconButton from "@mui/joy/IconButton";
-import Typography from "@mui/joy/Typography";
+import {
+  Avatar,
+  Box,
+  Card,
+  CardContent,
+  IconButton,
+  Typography,
+} from "@mui/joy";
+import translations from "../translation.json";
 
-export default function BioCard() {
+export default function BioCard({ lang }: { lang: string }) {
   return (
-    <Card sx={{ width: 420, maxWidth: "100%", boxShadow: "lg", backgroundColor: "#ffecff" }}>
-      <CardContent sx={{ alignItems: "center", textAlign: "center" }}>
+    <Card sx={{ mt: 1, maxWidth: "100%", boxShadow: "lg", backgroundColor: "#ffecff" }}>
+      <CardContent sx={{ alignItems: "center", textAlign: "justify" }}>
         <Avatar src="./Raison.jpg" sx={{ "--Avatar-size": "5rem" }} />
-        <Typography level="title-lg">JEEF</Typography>
-        <Typography level="body-sm" sx={{ maxWidth: "38ch" }}>
-          Hey, that's me! I'm a computer engineering student at the University
-          of Sherbrooke that likes to make cool stuff when he has the time.
-          Thank you for visiting my page!
+        <Typography level="title-lg">
+          JEEF •{" "}
+          {lang === "en" ? translations.pronouns.en : translations.pronouns.fr}
+        </Typography>
+        <Typography level="body-md" sx={{ maxWidth: "clamp(30ch, 30vw, 100ch)" }}>
+          {lang === "en" ? translations.bio.en : translations.bio.fr}
         </Typography>
         <Box
           sx={{
