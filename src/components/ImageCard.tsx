@@ -1,6 +1,6 @@
 import { Card, CardContent, Typography, Box, AspectRatio } from "@mui/joy";
 
-export default function ImageTextCard({
+export default function ImageCard({
   title,
   imageUrl,
   color,
@@ -12,18 +12,17 @@ export default function ImageTextCard({
   link?: string;
 }) {
   return (
-    <Box sx={{ p: 4, display: "flex", justifyContent: "center" }}>
+    <Box sx={{ p: 3, width: "45%", height: "100%", display: "flex", justifyContent: "center" }}>
       <Card
         component={link ? "a" : "div"}
         href={link}
         target="_blank"
         variant="outlined"
         sx={{
-          width: 420,
-          height: 120,
+          width: "100%",
+          height: "100%",
           display: "flex",
           flexDirection: "row",
-          overflow: "hidden",
           backgroundColor: color,
           borderColor: "#222222",
           borderWidth: 3,
@@ -49,14 +48,14 @@ export default function ImageTextCard({
 
         <CardContent
           sx={{
-            flex: 1,
-            p: 1,
-            display: "flex",
+            display: {xs: "none", sm: "flex"},
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Typography level="h2">{title}</Typography>
+          <Typography sx={{ fontSize: 'clamp(1rem, 4vw, 3rem)', fontWeight: "bold" }}>
+            {title}
+          </Typography>
         </CardContent>
       </Card>
     </Box>
